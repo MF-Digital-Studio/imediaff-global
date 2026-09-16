@@ -1,9 +1,11 @@
 import { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "KVKK | iMediaff Global",
   description: "Information notice regarding commercial electronic communications, marketing messages, consent, and opt-out rights for iMediaff Global.",
-}
+  path: "/kvkk",
+})
 
 export default function KVKKPage() {
   return (

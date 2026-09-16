@@ -7,6 +7,8 @@ const FOOTER_LINKS = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Brands", href: "/brands" },
+    { label: "Affiliate Programs", href: "/affiliate-programs" },
+    { label: "Talent", href: "/talent" },
     { label: "Events", href: "/events" },
     { label: "Blog", href: "/blog" },
   ],
@@ -46,7 +48,7 @@ export default function SiteFooter() {
     <footer className="relative border-t border-border bg-background">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-3">
-          <Link href="/" className="font-display text-lg font-semibold tracking-tight text-white">imediaff<span className="text-[#2563EB]">.</span></Link>
+          <Link href="/" className="font-display text-lg font-semibold tracking-tight text-white">iMediaff<span className="text-[#2563EB]">.</span></Link>
           <p className="mt-4 max-w-sm text-sm text-white/60 leading-relaxed font-sans">A 360° digital agency connecting ambitious brands and world-class creators across Dubai and the MENA region.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {SOCIAL.map((s) => (
@@ -85,7 +87,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">© {new Date().getFullYear()} imediaff Global. All rights reserved.</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">© {new Date().getFullYear()} iMediaff Global. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/kvkk" className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">KVKK</Link>
             <Link href="#" className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">Privacy Policy</Link>

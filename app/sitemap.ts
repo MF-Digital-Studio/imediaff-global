@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { EVENTS } from '@/lib/events'
 import { BLOG_POSTS } from '@/lib/blog-data'
+import { SITE_URL } from '@/lib/seo'
 
-const baseUrl = 'https://imediaffglobal.com'
+const baseUrl = SITE_URL
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = []

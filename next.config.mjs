@@ -15,6 +15,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'imediaffglobal.com' }],
+        destination: 'https://www.imediaffglobal.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/case-studies',
         destination: '/events',
         permanent: false,

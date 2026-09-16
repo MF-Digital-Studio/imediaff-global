@@ -1,9 +1,12 @@
 import BlogClientPage from "./blog-client-page"
 
-export const metadata = {
-  title: "Blog | Global Insights on Influencer Marketing & MENA Brand Growth | imediaff",
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "Blog | Influencer Marketing Insights | iMediaff Global",
   description: "Editorial intelligence from iMediaff Global. In-depth analysis on influencer ROI, MENA creator economy, performance creative, and social commerce strategy for enterprise brands.",
-}
+  path: "/blog",
+})
 
 export default function BlogPage() {
   return <BlogClientPage />

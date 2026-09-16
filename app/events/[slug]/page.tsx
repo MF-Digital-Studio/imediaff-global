@@ -1,6 +1,7 @@
 import { EVENTS } from "@/lib/events"
 import { notFound } from "next/navigation"
 import EventDetailClient from "./event-detail-client"
+import { pageMetadata } from "@/lib/seo"
 
 export function generateStaticParams() {
   return EVENTS.map((event) => ({
@@ -13,10 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const event = EVENTS.find((e) => e.slug === resolvedParams.slug)
   if (!event) return { title: "Event Not Found" }
 
-  return {
-    title: `${event.title} | iMediaff Global Events`,
+  return pageMetadata({
+    title: `${event.title} | Events`,
     description: event.excerpt,
-  }
+    path: `/events/${event.slug}`,
+  })
 }
 
 export default async function EventDetailPage({ params }: { params: Promise<{ slug: string }> }) {
