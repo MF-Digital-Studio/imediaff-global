@@ -6,6 +6,7 @@ import SiteNav from "@/components/site-nav"
 import SiteFooter from "@/components/site-footer"
 import LenisProvider from "@/components/providers/LenisProvider"
 import CookieConsent from "@/components/cookie-consent"
+import GoogleAnalytics from "@/components/google-analytics"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 
 const instrumentSans = Instrument_Sans({
@@ -67,6 +68,7 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
           <CookieConsent />
+          <GoogleAnalytics />
           {process.env.NODE_ENV === "production" && <Analytics />}
         </LenisProvider>
       </body>

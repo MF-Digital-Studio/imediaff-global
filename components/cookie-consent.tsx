@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import Link from "next/link"
+import { CONSENT_OPEN_EVENT, readConsent, saveConsent } from "@/lib/consent"
 
 interface ToggleProps {
   checked: boolean
@@ -48,24 +49,26 @@ export default function CookieConsent() {
 
   useEffect(() => {
     setMounted(true)
-    const consent = localStorage.getItem("cookie-consent-global")
 
-    if (consent === "custom") {
-      try {
-        const savedPrefs = localStorage.getItem("cookie-preferences-global")
-        if (savedPrefs) {
-          const parsed = JSON.parse(savedPrefs)
-          setAnalytics(!!parsed.analytics)
-          setMarketing(!!parsed.marketing)
-        }
-      } catch (e) {
-        console.error("Failed to parse cookie preferences", e)
-      }
+    const loadSaved = () => {
+      const saved = readConsent()
+      setAnalytics(saved.analytics)
+      setMarketing(saved.marketing)
+      return saved.status
     }
 
-    if (!consent) {
-      const timer = setTimeout(() => setIsOpen(true), 400)
-      return () => clearTimeout(timer)
+    const openPreferences = () => {
+      loadSaved()
+      setShowPreferences(true)
+      setIsOpen(true)
+    }
+    window.addEventListener(CONSENT_OPEN_EVENT, openPreferences)
+
+    const timer = loadSaved() ? undefined : setTimeout(() => setIsOpen(true), 400)
+
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener(CONSENT_OPEN_EVENT, openPreferences)
     }
   }, [])
 
@@ -90,23 +93,15 @@ export default function CookieConsent() {
     }
   }, [isOpen, showPreferences])
 
-  const handleAccept = () => {
-    localStorage.setItem("cookie-consent-global", "accepted")
-    localStorage.setItem("cookie-preferences-global", JSON.stringify({ essential: true, analytics: true, marketing: true }))
+  const choose = (...choice: Parameters<typeof saveConsent>) => {
+    saveConsent(...choice)
+    setShowPreferences(false)
     setIsOpen(false)
   }
 
-  const handleReject = () => {
-    localStorage.setItem("cookie-consent-global", "rejected")
-    localStorage.setItem("cookie-preferences-global", JSON.stringify({ essential: true, analytics: false, marketing: false }))
-    setIsOpen(false)
-  }
-
-  const handleSavePreferences = () => {
-    localStorage.setItem("cookie-consent-global", "custom")
-    localStorage.setItem("cookie-preferences-global", JSON.stringify({ essential: true, analytics, marketing }))
-    setIsOpen(false)
-  }
+  const handleAccept = () => choose("accepted", true, true)
+  const handleReject = () => choose("rejected", false, false)
+  const handleSavePreferences = () => choose("custom", analytics, marketing)
 
   if (!mounted) return null
 
