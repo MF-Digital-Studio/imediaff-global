@@ -1,9 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "motion/react"
+import { motion } from "motion/react"
 import {
   TrendingUp, Coins,
   Scale, Lock,
@@ -115,13 +113,6 @@ const CORE_SERVICES = [
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AboutClientPage() {
-  const brandRef = useRef<HTMLDivElement | null>(null)
-  const { scrollYProgress } = useScroll({
-    target: brandRef,
-    offset: ["start end", "end start"],
-  })
-  const brandY = useTransform(scrollYProgress, [0, 1], [-100, 100])
-
   return (
     <main className="min-h-screen bg-black text-white">
 
@@ -230,39 +221,6 @@ export default function AboutClientPage() {
                 </p>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Brand Visual Divider (Immersive Section Break) ── */}
-      <section
-        ref={brandRef}
-        className="relative w-full aspect-[2/1] min-h-[400px] max-h-[1000px] overflow-hidden bg-black text-white"
-      >
-        <motion.div style={{ y: brandY }} className="absolute inset-0 scale-[1.2]">
-          <Image
-            src="/brand.jpg"
-            alt="imediaff Global brand visual"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)',
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)'
-            }}
-          />
-        </motion.div>
-
-        {/* Caption */}
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-12 md:pb-24">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
-              / Brand System
-            </p>
-            <p className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-white md:text-5xl lg:text-6xl drop-shadow-2xl">
-              Built for visibility across cultures, platforms, and markets.
-            </p>
           </div>
         </div>
       </section>

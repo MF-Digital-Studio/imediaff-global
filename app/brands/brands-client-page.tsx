@@ -4,20 +4,13 @@ import { useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "motion/react"
+import ClientMarquee from "@/components/home/client-marquee"
 
 const METRICS = [
   { title: "Global Presence",  value: "150+",    desc: "Strategic Brand Consultancies"      },
   { title: "Network Power",    value: "17,000+", desc: "Verified Influencers across MENA"   },
   { title: "Track Record",     value: "850+",    desc: "Successfully Completed Projects"    },
   { title: "Execution",        value: "450+",    desc: "Active Digital Campaigns"           },
-]
-
-const ALL_BRANDS = [
-  "purebaby","züber","letsbechild","ariel","atawich","bepanthol","biofeline","cif",
-  "dove","hepsiburada","hipp","hobby","karcher","kinderkraft","loreal","luisbien",
-  "lumberjack","mustela","schafer","şok","xiaomi","amazon","arkonem","sleepy","yayla",
-  "dermokil","avon","babyturco","omo","tefal","defacto","elidor","indo","procsın",
-  "çiçeksepeti","yemeksepeti","trendyol","bio-oil","flo",
 ]
 
 // ── Parallax image wrapper ──────────────────────────────────────────────────
@@ -147,35 +140,7 @@ export default function BrandsClientPage() {
         </div>
       </section>
 
-      {/* ── Infinite Marquee (White Theme) ─────────────────────────────────────── */}
-      <section className="bg-white text-black py-20 md:py-28 overflow-hidden border-b border-gray-200 relative">
-        {/* Sunset glow behind the marquee (subtle for white bg) */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-32 bg-gradient-to-br from-[#2563EB]/5 to-[#16A34A]/5 blur-3xl" />
-
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10 mb-12 relative z-10">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#2563EB]">/ Trusted by Industry Leaders</p>
-        </div>
-
-        {/* Fading edge masks for white background */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-l from-white to-transparent z-10" />
-
-        <div className="flex w-max relative z-0">
-          <motion.div
-            className="flex gap-16 md:gap-24 px-8 md:px-12 items-center"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 50 }}
-          >
-            {[...ALL_BRANDS, ...ALL_BRANDS].map((brand, i) => (
-              <div key={`${brand}-${i}`} className="group cursor-default whitespace-nowrap">
-                <span className="font-display text-3xl md:text-5xl font-bold tracking-tight lowercase text-black/20 transition-all duration-300 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#2563EB] group-hover:to-[#2563EB]">
-                  {brand}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <ClientMarquee />
 
       {/* ── Brand Offers Program (Black Theme) ──────────────────────────────── */}
       <section className="bg-black text-white py-20 md:py-32 border-b border-white/10">
